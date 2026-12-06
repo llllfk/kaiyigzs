@@ -9,10 +9,16 @@ const SITE = {
   shareTitle: '凯艺软件开发工作室 | 从一张网页，到真正能跑的系统',
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+// 正式域名兜底：环境变量缺失或被注入成 localhost 时，仍能生成正确的 og:image 绝对地址
+const FALLBACK_URL = 'https://kaiyigzs.cn';
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const siteUrl =
+  rawSiteUrl && /^https?:\/\//.test(rawSiteUrl) && !/localhost|127\.0\.0\.1/.test(rawSiteUrl)
+    ? rawSiteUrl.replace(/\/+$/, '')
+    : FALLBACK_URL;
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(siteUrl),
   title: SITE.title,
   description: SITE.description,
   keywords: [
