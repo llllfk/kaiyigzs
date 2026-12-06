@@ -458,3 +458,5 @@ body {
 .on-dark .invert-card:hover .ic-mono { color: #6a6e76; }
 .on-dark .invert-card:hover .ic-line { border-color: #e2e0da; }
 .on-dark .invert-card:hover .ic-arrow { color: #1e5b45; }
+
+/* build-stamp: 2026-12-06-rebuild-1 */
