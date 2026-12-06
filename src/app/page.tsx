@@ -21,8 +21,8 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <SystemShowcase />
         <Scope />
+        <SystemShowcase />
         <Audience />
         <Integrations />
         <Deliverables />

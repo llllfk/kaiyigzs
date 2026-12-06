@@ -3,8 +3,8 @@
 import { useState, useEffect } from 'react';
 
 const navLinks = [
-  { label: '系统实景', href: '#system' },
   { label: '能做什么', href: '#capabilities' },
+  { label: '系统实景', href: '#system' },
   { label: '适合谁', href: '#audience' },
   { label: '接入', href: '#integrations' },
   { label: '合作方式', href: '#engage' },

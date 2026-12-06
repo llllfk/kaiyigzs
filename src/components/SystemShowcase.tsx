@@ -937,7 +937,7 @@ export default function SystemShowcase() {
       <div className="mx-auto w-full max-w-[1180px] px-4 md:px-8">
         <div className="relative overflow-hidden rounded-[22px] bg-[#0E2A21] px-6 py-16 md:rounded-[30px] md:px-12 md:py-24">
         <div className="reveal mb-10 max-w-[42rem] on-dark">
-          <div className="mono-label">01 / 系统实景</div>
+          <div className="mono-label">02 / 系统实景</div>
           <h2 className="mt-4 text-[clamp(1.7rem,3.1vw,2.6rem)] font-semibold leading-[1.2] tracking-[-0.028em] text-balance t-ink">
             每天打开的就是这个界面
           </h2>

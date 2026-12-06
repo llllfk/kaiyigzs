@@ -238,7 +238,7 @@ export default function Scope() {
       <div className="mx-auto w-full max-w-[1180px] px-6 md:px-10">
         <div className="reveal mb-11 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="mono-label">02 / 能做什么</div>
+            <div className="mono-label">01 / 能做什么</div>
             <h2 className="mt-4 text-[clamp(1.7rem,3.1vw,2.6rem)] font-semibold leading-[1.2] tracking-[-0.028em] text-balance t-ink">
               六种形态，五个场景
             </h2>
