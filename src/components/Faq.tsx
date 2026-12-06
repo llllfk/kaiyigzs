@@ -34,7 +34,7 @@ export default function Faq() {
     <section id="faq" className="border-t bd-line py-20 md:py-28">
       <div className="mx-auto w-full max-w-[860px] px-6 md:px-10">
         <div className="reveal mb-10 md:mb-14">
-          <div className="mono-label">09 / 常见问题</div>
+          <div className="mono-label">07 / 常见问题</div>
           <h2 className="mt-4 text-[clamp(1.7rem,3.1vw,2.6rem)] font-semibold leading-[1.2] tracking-[-0.028em] text-balance t-ink">
             这些事，先说清楚
           </h2>

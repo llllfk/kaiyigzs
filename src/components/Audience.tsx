@@ -2,94 +2,74 @@
 
 import { useInView } from './motion';
 
-const groups = [
+const tracks = [
   {
     n: '01',
-    tag: '个体工商户 · 小微团队',
-    lead: '先有一个能用的门面，再有一个能省人的工具。',
-    items: [
-      '官网、小程序、独立站',
-      'AI 客服与自动应答',
-      '会员、储值、预约与核销',
-      '轻量进销存与日结',
-    ],
-    foot: '3–7 天上线',
-    note: '固定价 · 按模块加',
+    who: '个体工商 / 小团队',
+    line: '先有一个能用的门面，再有一个能省人的工具。',
+    keys: ['官网、小程序、独立站', 'AI 客服与自动应答', '会员、储值、预约与核销', '轻量进销存与日结'],
+    time: '3–7 天上线',
   },
   {
     n: '02',
-    tag: '制造 · 贸易 · 教培 · 连锁',
-    lead: '把散在表格、微信和纸上的流程，收进一套系统。',
-    items: [
-      '内部管理系统与多角色权限',
-      '车间、仓库、门店多端协同',
-      '对账、报表与异常预警',
-      '与现有软件接口对接',
-    ],
-    foot: '2–4 周上线',
-    note: '分期付款 · 含三个月维护',
+    who: '制造 · 贸易 · 教培 · 连锁',
+    line: '把散在表格、微信和纸上的流程，收进一套系统。',
+    keys: ['管理系统与多角色权限', '车间、仓库、门店多端协同', '对账、报表与异常预警', '与现有软件接口对接'],
+    time: '2–4 周上线',
   },
 ];
 
 export default function Audience() {
-  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.12 });
+  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.15 });
 
   return (
-    <section id="audience" className="border-t bd-line py-24 md:py-36">
+    <section id="audience" className="border-t bd-line py-16 md:py-20">
       <div className="mx-auto w-full max-w-[1180px] px-6 md:px-10">
-        <div className="reveal mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div className="reveal mb-9 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
           <div>
             <div className="mono-label">02 / 适合谁</div>
             <h2 className="mt-4 text-[clamp(1.7rem,3.1vw,2.6rem)] font-semibold leading-[1.2] tracking-[-0.028em] text-balance t-ink">
               一个门面，和一套系统
             </h2>
           </div>
-          <p className="mono-label hidden md:block">规模不同，做法不同</p>
+          <p className="mono-label hidden pb-1 md:block">规模不同，做法不同</p>
         </div>
 
-        <div ref={ref} className="grid border-t border-l bd-line md:grid-cols-2">
-          {groups.map((g, i) => (
+        <div ref={ref} className="grid border-l border-t bd-line md:grid-cols-2">
+          {tracks.map((t, i) => (
             <div
-              key={g.n}
-              className="group relative border-b border-r bd-line px-7 py-9 md:px-9 md:py-11"
+              key={t.n}
+              className="border-b border-r bd-line px-6 py-6 md:px-8 md:py-7"
               style={{
                 opacity: inView ? 1 : 0,
-                transform: inView ? 'none' : 'translateY(14px)',
-                transition: `opacity .7s cubic-bezier(.16,1,.3,1) ${i * 110}ms, transform .7s cubic-bezier(.16,1,.3,1) ${i * 110}ms`,
+                transform: inView ? 'none' : 'translateY(12px)',
+                transition: `opacity .6s cubic-bezier(.16,1,.3,1) ${i * 90}ms, transform .6s cubic-bezier(.16,1,.3,1) ${i * 90}ms`,
               }}
             >
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-[#1E5B45] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"
-              />
-
-              <div className="flex items-baseline gap-4">
-                <span className="num text-[10.5px] t-sub">{g.n}</span>
-                <span className="mono-label">{g.tag}</span>
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="num text-[10.5px] t-sub">{t.n}</span>
+                <span className="mono-label">{t.who}</span>
               </div>
 
-              <p className="mt-6 max-w-[27rem] text-[17px] font-medium leading-[1.6] tracking-[-0.01em] t-ink md:text-[19px]">
-                {g.lead}
+              <p className="mt-4 text-[16.5px] font-medium leading-[1.55] tracking-[-0.014em] t-ink md:text-[17.5px]">
+                {t.line}
               </p>
 
-              <ul className="mt-7 border-t bd-linesoft">
-                {g.items.map((it) => (
-                  <li
-                    key={it}
-                    className="flex items-center gap-3 border-b bd-linesoft py-2.5 text-[12.5px] t-sub"
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {t.keys.map((k) => (
+                  <span
+                    key={k}
+                    className="border bd-line px-2.5 py-1 text-[11px] t-sub"
+                    style={{ borderRadius: 999 }}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="h-[3px] w-[3px] shrink-0 rounded-full bg-[#1E5B45] opacity-60"
-                    />
-                    {it}
-                  </li>
+                    {k}
+                  </span>
                 ))}
-              </ul>
+              </div>
 
-              <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="num text-[12.5px] t-accent">{g.foot}</span>
-                <span className="mono-label">{g.note}</span>
+              <div className="mt-5 flex items-center gap-2 border-t bd-linesoft pt-3">
+                <span className="mono-label">工期</span>
+                <span className="num text-[12px] t-ink">{t.time}</span>
               </div>
             </div>
           ))}

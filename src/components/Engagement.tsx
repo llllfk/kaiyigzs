@@ -30,14 +30,29 @@ export default function Engagement() {
     <section id="engage" className="py-4 md:py-6">
       <div className="mx-auto w-full max-w-[1180px] px-4 md:px-8">
         <div className="relative overflow-hidden rounded-[22px] bg-[#0E2A21] px-6 py-16 md:rounded-[30px] md:px-12 md:py-24">
-        <div className="reveal mb-12 flex flex-wrap items-end justify-between gap-6 on-dark">
+        <div className="reveal mb-10 flex flex-wrap items-end justify-between gap-6 on-dark">
           <div>
-            <div className="mono-label">08 / 合作方式</div>
+            <div className="mono-label">06 / 合作方式</div>
             <h2 className="mt-4 text-[clamp(1.7rem,3.1vw,2.6rem)] font-semibold leading-[1.2] tracking-[-0.028em] text-balance t-ink">
               三种开始的方式
             </h2>
           </div>
           <p className="mono-label hidden md:block">方案沟通不收费 · 不满意可直接带走</p>
+        </div>
+
+        <div className="reveal mb-10 flex flex-wrap items-center gap-x-2.5 gap-y-2 border-t bd-line pt-6 on-dark">
+          <span className="mono-label shrink-0">流程</span>
+          {['需求确认', '方案与报价', '开发与联调', '部署与交付'].map((s, i, arr) => (
+            <span key={s} className="flex items-center gap-2.5">
+              <span className="text-[12px] t-sub">{s}</span>
+              {i < arr.length - 1 && (
+                <span aria-hidden="true" className="text-[11px] t-accent">
+                  →
+                </span>
+              )}
+            </span>
+          ))}
+          <span className="mono-label ml-auto">每步有确认点 · 全程 2–4 周</span>
         </div>
 
         <div ref={ref} className="on-dark grid border-t border-l bd-line md:grid-cols-3">

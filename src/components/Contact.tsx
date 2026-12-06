@@ -56,7 +56,7 @@ export default function Contact() {
       <div className="mx-auto w-full max-w-[1180px] px-6 md:px-10">
         <div className="reveal grid gap-12 lg:grid-cols-[0.9fr_1fr] lg:gap-20">
           <div>
-            <div className="mono-label">10 / 聊聊</div>
+            <div className="mono-label">08 / 聊聊</div>
             <h2 className="mt-4 text-[clamp(1.7rem,3.2vw,2.6rem)] font-semibold leading-[1.2] tracking-[-0.02em] t-ink">
               先说清楚问题，
               <br />

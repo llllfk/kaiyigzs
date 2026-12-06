@@ -3,12 +3,9 @@ import RevealRoot from '@/components/RevealRoot';
 import { ScrollProgress } from '@/components/motion';
 import Hero from '@/components/Hero';
 import SystemShowcase from '@/components/SystemShowcase';
-import Stats from '@/components/Stats';
 import Audience from '@/components/Audience';
-import Flow from '@/components/Flow';
-import Capabilities from '@/components/Capabilities';
+import Scope from '@/components/Scope';
 import Integrations from '@/components/Integrations';
-import Cases from '@/components/Cases';
 import Deliverables from '@/components/Deliverables';
 import Engagement from '@/components/Engagement';
 import Faq from '@/components/Faq';
@@ -25,12 +22,9 @@ export default function Home() {
       <main>
         <Hero />
         <SystemShowcase />
-        <Stats />
         <Audience />
-        <Capabilities />
+        <Scope />
         <Integrations />
-        <Cases />
-        <Flow />
         <Deliverables />
         <Engagement />
         <Faq />

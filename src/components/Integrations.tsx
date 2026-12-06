@@ -228,10 +228,6 @@ export default function Integrations() {
             </div>
           ))}
         </div>
-
-        <p className="mt-5 max-w-[78ch] text-[11.5px] leading-[1.9] t-sub">
-          同类做法在公开案例中已有验证：品牌方用飞书打通自研订单系统，让员工不打开系统就能在群里看订单与库存；制造企业用审批加多维表格对接 ERP，把生产计划、辅料库存、采购串成一条线。这些接口都是现成的，落地成本主要在梳理流程，不在开发。
-        </p>
       </div>
     </section>
   );

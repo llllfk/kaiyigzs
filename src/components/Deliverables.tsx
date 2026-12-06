@@ -22,7 +22,7 @@ export default function Deliverables() {
       <div className="mx-auto w-full max-w-[1180px] px-6 md:px-10">
         <div className="reveal mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="mono-label">07 / 交付物</div>
+            <div className="mono-label">05 / 交付物</div>
             <h2 className="mt-4 text-[clamp(1.7rem,3.1vw,2.6rem)] font-semibold leading-[1.2] tracking-[-0.028em] text-balance t-ink">
               交到您手上的九样东西
             </h2>
