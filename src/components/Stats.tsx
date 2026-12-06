@@ -1,77 +1,51 @@
 'use client';
 
-import { useRef, useEffect, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { stats } from '@/data/stats';
+import { Counter, useInView } from './motion';
 
-function AnimatedNumber({
-  value,
-  suffix,
-}: {
-  value: number;
-  suffix: string;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const [display, setDisplay] = useState('0');
-
-  useEffect(() => {
-    if (!inView) return;
-
-    const isDecimal = value % 1 !== 0;
-    const duration = 1500;
-    const startTime = performance.now();
-
-    const tick = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // ease-out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = eased * value;
-
-      if (isDecimal) {
-        setDisplay(current.toFixed(1));
-      } else {
-        setDisplay(Math.round(current).toString());
-      }
-
-      if (progress < 1) {
-        requestAnimationFrame(tick);
-      }
-    };
-
-    requestAnimationFrame(tick);
-  }, [inView, value]);
-
-  return (
-    <span ref={ref}>
-      {display}
-      {suffix}
-    </span>
-  );
-}
+const stats = [
+  { n: 10, suffix: '+', l: '已交付项目' },
+  { n: 6, suffix: '', l: '服务行业' },
+  { n: 3, suffix: ' 周', l: '平均上线' },
+  { n: 3, suffix: ' 个月', l: '免费维护' },
+];
 
 export default function Stats() {
+  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.35 });
+
   return (
-    <section className="relative py-24 px-6">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="text-center"
-            >
-              <div className="text-4xl sm:text-5xl font-bold tracking-tight text-white tabular-nums">
-                <AnimatedNumber value={stat.numericValue} suffix={stat.suffix} />
-              </div>
-              <p className="mt-2 text-sm text-zinc-500">{stat.label}</p>
-            </motion.div>
-          ))}
-        </div>
+    <section className="border-t bd-line">
+      <div
+        ref={ref}
+        className="mx-auto grid w-full max-w-[1180px] grid-cols-2 gap-y-10 px-6 py-14 md:px-10 lg:grid-cols-4 lg:gap-y-0 lg:py-16"
+      >
+        {stats.map((s, i) => (
+          <div
+            key={s.l}
+            className="relative lg:px-9 lg:first:pl-0 lg:last:pr-0"
+            style={{
+              opacity: inView ? 1 : 0,
+              transform: inView ? 'none' : 'translateY(14px)',
+              transition: `opacity .7s cubic-bezier(.16,1,.3,1) ${i * 80}ms, transform .7s cubic-bezier(.16,1,.3,1) ${i * 80}ms`,
+            }}
+          >
+            {i > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-1 hidden w-px origin-top bg-[#E2E0DA] lg:block"
+                style={{
+                  height: 'calc(100% - 4px)',
+                  transform: inView ? 'scaleY(1)' : 'scaleY(0)',
+                  transition: `transform .8s cubic-bezier(.16,1,.3,1) ${200 + i * 90}ms`,
+                }}
+              />
+            )}
+
+            <div className="num text-[clamp(2.05rem,3.6vw,2.9rem)] font-semibold leading-none tracking-[-0.03em] t-ink">
+              <Counter to={s.n} suffix={s.suffix} start={inView} delay={i * 90} />
+            </div>
+            <div className="mt-3.5 text-[12.5px] t-sub">{s.l}</div>
+          </div>
+        ))}
       </div>
     </section>
   );

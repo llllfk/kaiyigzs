@@ -1,8 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { MessageSquare } from 'lucide-react';
 import Image from 'next/image';
 
 export default function Contact() {
@@ -11,7 +9,9 @@ export default function Contact() {
     contact: '',
     message: '',
   });
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<
+    'idle' | 'submitting' | 'success' | 'error'
+  >('idle');
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -31,10 +31,7 @@ export default function Contact() {
       });
 
       const json = await res.json();
-
-      if (!res.ok) {
-        throw new Error(json.error || '提交失败');
-      }
+      if (!res.ok) throw new Error(json.error || '提交失败');
 
       setStatus('success');
       setFormData({ name: '', contact: '', message: '' });
@@ -47,125 +44,109 @@ export default function Contact() {
 
   const submitText =
     status === 'submitting'
-      ? '提交中...'
+      ? '提交中…'
       : status === 'success'
-        ? '已提交，感谢您的留言！'
+        ? '已收到，会尽快联系您'
         : status === 'error'
-          ? '提交失败，请重试'
-          : '提交';
+          ? '提交失败，请重试或直接添加微信'
+          : '提交需求';
 
   return (
-    <section id="contact" className="relative py-32 px-6">
-      <div
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-px"
-        style={{
-          background:
-            'linear-gradient(90deg, transparent, rgba(99,102,241,0.3), transparent)',
-        }}
-      />
+    <section id="contact" className="border-t bd-line py-20 md:py-28">
+      <div className="mx-auto w-full max-w-[1180px] px-6 md:px-10">
+        <div className="reveal grid gap-12 lg:grid-cols-[0.9fr_1fr] lg:gap-20">
+          <div>
+            <div className="mono-label">10 / 聊聊</div>
+            <h2 className="mt-4 text-[clamp(1.7rem,3.2vw,2.6rem)] font-semibold leading-[1.2] tracking-[-0.02em] t-ink">
+              先说清楚问题，
+              <br />
+              再谈做不做。
+            </h2>
+            <p className="mt-5 max-w-[26rem] text-[13.5px] leading-[1.9] t-sub">
+              无需先准备方案。说明当前做法、卡点与参与人数即可，我会判断这件事是否值得做成系统。
+            </p>
 
-      <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-            开始合作
-          </h2>
-          <p className="mt-4 text-zinc-400 max-w-lg mx-auto">
-            无论您是需要定制开发还是产品咨询，我们都期待与您交流
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-12 max-w-4xl mx-auto">
-          {/* Contact info */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="space-y-8"
-          >
-            <div className="flex items-center gap-4">
-              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white/[0.05] text-zinc-400 shrink-0">
-                <MessageSquare size={18} strokeWidth={1.5} />
-              </div>
+            <div className="mt-9 flex items-start gap-4">
               <div>
-                <p className="text-sm font-medium text-white mb-0.5">微信</p>
-                <p className="text-sm text-zinc-400">kaiyigzs</p>
+                <div className="mono-label">微信</div>
+                <div className="mt-1.5 text-[14px] font-medium t-ink">
+                  kaiyigzs
+                </div>
+                <div className="mt-1 text-[11.5px] t-sub">
+                  添加时备注「官网」，通过更快
+                </div>
               </div>
               <Image
                 src="/wechat-qr.png"
                 alt="微信二维码"
-                width={80}
-                height={80}
-                className="rounded-lg border border-white/[0.08] shrink-0"
+                width={88}
+                height={88}
+                className="border bd-line"
+                style={{ borderRadius: 8 }}
               />
             </div>
-          </motion.div>
 
-          {/* Contact form */}
-          <motion.form
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="space-y-4"
-          >
-            <div>
+            <div className="mt-9 flex flex-wrap gap-x-8 gap-y-2 border-t bd-linesoft pt-5">
+              <span className="text-[11.5px] t-sub">河北 · 泊头</span>
+              <span className="text-[11.5px] t-sub">可上门，可远程</span>
+              <span className="text-[11.5px] t-sub">工作日 9:00–21:00</span>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               <input
                 type="text"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="您的姓名"
+                placeholder="怎么称呼您"
                 required
                 disabled={status === 'submitting'}
-                className="w-full rounded-lg border border-white/[0.08] bg-[#111] px-4 py-3 text-sm text-white placeholder:text-zinc-600 outline-none focus:border-white/[0.2] transition-colors disabled:opacity-50"
+                className="w-full border border-[#D9D5CC] bg-paper2 px-4 py-3 text-[13px] t-ink outline-none transition-colors placeholder:text-[#A6A9AF] focus:border-[#14161A] disabled:opacity-50"
+                style={{ borderRadius: 6 }}
               />
-            </div>
-            <div>
               <input
                 type="text"
                 name="contact"
                 value={formData.contact}
                 onChange={handleChange}
-                placeholder="您的联系方式"
+                placeholder="微信 / 手机号"
                 required
                 disabled={status === 'submitting'}
-                className="w-full rounded-lg border border-white/[0.08] bg-[#111] px-4 py-3 text-sm text-white placeholder:text-zinc-600 outline-none focus:border-white/[0.2] transition-colors disabled:opacity-50"
+                className="w-full border border-[#D9D5CC] bg-paper2 px-4 py-3 text-[13px] t-ink outline-none transition-colors placeholder:text-[#A6A9AF] focus:border-[#14161A] disabled:opacity-50"
+                style={{ borderRadius: 6 }}
               />
             </div>
-            <div>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="请描述您的需求..."
-                rows={4}
-                required
-                disabled={status === 'submitting'}
-                className="w-full rounded-lg border border-white/[0.08] bg-[#111] px-4 py-3 text-sm text-white placeholder:text-zinc-600 outline-none focus:border-white/[0.2] transition-colors resize-none disabled:opacity-50"
-              />
-            </div>
+            <textarea
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="当前的做法是什么？哪一步最耗时？"
+              rows={6}
+              required
+              disabled={status === 'submitting'}
+              className="w-full resize-none border border-[#D9D5CC] bg-paper2 px-4 py-3 text-[13px] leading-relaxed t-ink outline-none transition-colors placeholder:text-[#A6A9AF] focus:border-[#14161A] disabled:opacity-50"
+              style={{ borderRadius: 6 }}
+            />
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className={`w-full rounded-lg py-3 text-sm font-medium transition-colors duration-200 ${
+              className={`w-full py-3.5 text-[13px] font-medium transition-colors disabled:opacity-70 ${
                 status === 'success'
-                  ? 'bg-green-500/20 text-green-400 border border-green-500/30'
+                  ? 'bg-[#EDF3EF] t-accent border border-[#1E5B45]/30'
                   : status === 'error'
-                    ? 'bg-red-500/20 text-red-400 border border-red-500/30'
-                    : 'bg-white text-black hover:bg-zinc-200'
-              } disabled:opacity-70`}
+                    ? 'bg-[#F5F0EE] text-[#9A4A34] border border-[#9A4A34]/30'
+                    : 'bg-[#164A39] text-white hover:opacity-85'
+              }`}
+              style={{ borderRadius: 6 }}
             >
               {submitText}
             </button>
-          </motion.form>
+            <p className="text-[11px] leading-relaxed t-sub">
+              仅用于回复本次咨询，不作他用，不群发。
+            </p>
+          </form>
         </div>
       </div>
     </section>

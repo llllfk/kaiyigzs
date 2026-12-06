@@ -1,18 +1,53 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: '凯艺软件开发工作室 | 用技术驱动商业增长',
+const SITE = {
+  name: '凯艺软件开发工作室',
+  title: '凯艺软件开发工作室 | 官网、小程序、管理系统定制开发',
   description:
-    '凯艺软件开发工作室 — 专注为企业打造高效、智能的数字化管理系统。AI原生架构，快速交付，灵活定制。',
+    '从个体户到制造工厂：官网、小程序、独立站、AI 智能体、管理系统与自动化。源码交付、部署上线、三个月维护写进合同。河北泊头，可上门。',
+  shareTitle: '凯艺软件开发工作室 | 从一张网页，到真正能跑的系统',
+};
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  title: SITE.title,
+  description: SITE.description,
   keywords: [
-    '凯艺软件',
-    '软件开发',
-    'AI CRM',
-    '数字化管理',
-    '定制开发',
-    'SaaS',
+    '凯艺软件开发工作室',
+    '泊头软件开发',
+    '小程序开发',
+    '企业官网',
+    '独立站',
+    'AI 智能体',
+    '管理系统定制',
+    '自动化工作流',
+    '进销存',
   ],
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: 'website',
+    locale: 'zh_CN',
+    siteName: SITE.name,
+    title: SITE.shareTitle,
+    description: SITE.description,
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: '凯艺软件开发工作室 · 从一张网页，到真正能跑的系统',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE.shareTitle,
+    description: SITE.description,
+    images: ['/og.png'],
+  },
 };
 
 export default function RootLayout({
@@ -21,10 +56,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="zh-CN" className="dark">
-      <body className="bg-[#0a0a0a] text-zinc-400 antialiased">
-        {children}
-      </body>
+    <html lang="zh-CN">
+      <head>
+        <noscript>
+          {/* 没有 JS 时也要能看到内容 */}
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
+      <body className="bg-paper t-ink antialiased">{children}</body>
     </html>
   );
 }

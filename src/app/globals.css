@@ -43,12 +43,12 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --font-sans:
-    'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    sans-serif;
   --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
-    'Courier New', monospace;
+    'JetBrains Mono', 'Cascadia Mono', 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
 }
 
 :root {
@@ -71,27 +71,17 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-}
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  /* ===== 凯艺官网视觉变量（改这里就能整体换色）===== */
+  --paper: #f6f5f2;
+  --paper2: #ffffff;
+  --ink: #14161a;
+  --sub: #6a6e76;
+  --line: #e2e0da;
+  --line-soft: #edebe6;
+  --brand: #1e5b45;
+  --brand-soft: #edf3ef;
+  --brand-deep: #164a39;
 }
 
 @layer base {
@@ -103,22 +93,368 @@
   }
 }
 
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
+@layer utilities {
+  .t-ink {
+    color: var(--ink);
+  }
+  .t-sub {
+    color: var(--sub);
+  }
+  .t-accent {
+    color: var(--brand);
+  }
+  .bg-paper {
+    background-color: var(--paper);
+  }
+  .bg-paper-85 {
+    background-color: rgba(246, 245, 242, 0.94);
+  }
+  .hover-ink:hover {
+    color: var(--ink);
+  }
+  .bg-paper2 {
+    background-color: var(--paper2);
+  }
+  .bg-accentsoft {
+    background-color: var(--brand-soft);
+  }
+  .bg-ink {
+    background-color: var(--ink);
+  }
+  .bd-line {
+    border-color: var(--line);
+  }
+  .bd-linesoft {
+    border-color: var(--line-soft);
+  }
 }
 
-/* Custom scrollbar */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-feature-settings: 'ss01', 'cv01';
+  text-rendering: optimizeLegibility;
+}
+
+/* ===== 小标签（等宽字体，像工程文档里的编号）===== */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sub);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 滚动入场：一屏只给一个焦点===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.reveal-d1 {
+  transition-delay: 0.07s;
+}
+.reveal-d2 {
+  transition-delay: 0.14s;
+}
+.reveal-d3 {
+  transition-delay: 0.21s;
+}
+
+/* ===== 动效层===== */
+
+/* 逐行遮罩上升：外面裁切，里面往上推 */
+.m-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.m-line > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3D 倾斜 + 光标高光 */
+.tilt {
+  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(30, 91, 69, 0.1),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.spot:hover::after {
+  opacity: 1;
+}
+
+/* 反色卡：hover 变墨底白字*/
+.invert-card {
+  transition: background-color 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.invert-card:hover {
+  background-color: var(--brand-deep);
+}
+.invert-card .ic-title,
+.invert-card .ic-sub,
+.invert-card .ic-mono {
+  transition: color 0.45s ease;
+}
+.invert-card:hover .ic-title {
+  color: #fff;
+}
+.invert-card:hover .ic-sub {
+  color: rgba(255, 255, 255, 0.68);
+}
+.invert-card:hover .ic-mono {
+  color: rgba(255, 255, 255, 0.52);
+}
+.invert-card .ic-line {
+  transition: border-color 0.45s ease;
+}
+.invert-card:hover .ic-line {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.invert-card .ic-arrow {
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s ease;
+}
+.invert-card:hover .ic-arrow {
+  opacity: 1;
+  transform: none;
+  color: #ffffff;
+}
+
+/* 悬停时下划线从左边长出来 */
+.grow-line {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 0;
+  background: var(--brand);
+  transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .grow-line {
+  width: 100%;
+}
+
+/* SVG 描线：元素上加pathLength={1} 即可自动适配长度 */
+.draw [pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ky-draw 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes ky-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ky-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: ky-fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 数字换位时的轻微跳动 */
+@keyframes ky-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop {
+  animation: ky-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ===== 横滑容器 ===== */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+.snap-item {
+  scroll-snap-align: start;
+}
+
+/* ===== 演示区里的循环动画===== */
+@keyframes ky-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+.dot-1,
+.dot-2,
+.dot-3 {
+  animation: ky-dot 1.2s infinite ease-in-out;
+}
+.dot-2 {
+  animation-delay: 0.15s;
+}
+.dot-3 {
+  animation-delay: 0.3s;
+}
+
+@keyframes ky-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.flow-dash {
+  stroke-dasharray: 4 6;
+  animation: ky-dash 1.4s linear infinite;
+}
+
+@keyframes ky-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(30, 91, 69, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(30, 91, 69, 0);
+  }
+}
+.pulse-dot {
+  animation: ky-pulse 2.4s infinite;
+}
+
+@keyframes ky-row {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ky-bar {
+  from {
+    transform: scaleY(0.15);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.bar-in {
+  transform-origin: bottom;
+  animation: ky-bar 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.row-in {
+  animation: ky-row 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ===== 滚动条===== */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
+  background: rgba(20, 22, 26, 0.14);
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(20, 22, 26, 0.26);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .dot-1,
+  .dot-2,
+  .dot-3,
+  .flow-dash,
+  .pulse-dot,
+  .bar-in,
+  .row-in,
+  .fade-up,
+  .pop,
+  .draw [pathLength] {
+    animation: none !important;
+  }
+  .m-line > span {
+    transform: none !important;
+    transition: none !important;
+  }
+  .tilt {
+    transform: none !important;
+  }
+}
+/* ===== 深色章节：整体反白 ===== */
+.on-dark .mono-label { color: rgba(255,255,255,.58); }
+.on-dark .t-sub { color: rgba(255,255,255,.66); }
+.on-dark .t-ink { color: #ffffff; }
+.on-dark .t-accent { color: #8fc3ac; }
+.on-dark .bd-line { border-color: rgba(255,255,255,.16); }
+.on-dark .bd-linesoft { border-color: rgba(255,255,255,.10); }
+.on-dark .invert-card:hover { background-color: #f6f5f2; }
+.on-dark .invert-card:hover .ic-title { color: #14161a; }
+.on-dark .invert-card:hover .ic-sub { color: #6a6e76; }
+.on-dark .invert-card:hover .ic-mono { color: #6a6e76; }
+.on-dark .invert-card:hover .ic-line { border-color: #e2e0da; }
+.on-dark .invert-card:hover .ic-arrow { color: #1e5b45; }
