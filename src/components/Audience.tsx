@@ -27,7 +27,7 @@ export default function Audience() {
       <div className="mx-auto w-full max-w-[1180px] px-6 md:px-10">
         <div className="reveal mb-9 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
           <div>
-            <div className="mono-label">02 / 适合谁</div>
+            <div className="mono-label">03 / 适合谁</div>
             <h2 className="mt-4 text-[clamp(1.7rem,3.1vw,2.6rem)] font-semibold leading-[1.2] tracking-[-0.028em] text-balance t-ink">
               一个门面，和一套系统
             </h2>

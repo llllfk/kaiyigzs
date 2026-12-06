@@ -22,8 +22,8 @@ export default function Home() {
       <main>
         <Hero />
         <SystemShowcase />
-        <Audience />
         <Scope />
+        <Audience />
         <Integrations />
         <Deliverables />
         <Engagement />
